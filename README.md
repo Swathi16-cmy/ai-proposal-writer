@@ -317,6 +317,7 @@ production, consider:
 
 **Bala Swathi**, Python Backend Developer · Guntur, Andhra Pradesh, India
 
+- Portfolio: [balaswathi-portfolio.vercel.app](https://balaswathi-portfolio.vercel.app)
 - GitHub: [@Swathi16-cmy](https://github.com/Swathi16-cmy)
 - LinkedIn: [linkedin.com/in/balaswathi](https://www.linkedin.com/in/balaswathi/)
 - Email: [swathibala16@gmail.com](mailto:swathibala16@gmail.com)
