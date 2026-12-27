@@ -22,7 +22,30 @@ Built for freelancers, agencies and sales teams who need to respond to leads qui
 - **React dashboard** with analytics, clients, templates and light/dark themes
 - **17 automated API tests** (pytest) run on every push by GitHub Actions
 
-No Docker required: it runs directly with Python and Node.js.
+No Docker required to develop: it runs directly with Python and Node.js. A `Dockerfile` is included for deployment.
+
+## Live demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Swathi16-cmy/ai-proposal-writer)
+
+The app deploys to [Render](https://render.com) for free with the included `render.yaml` Blueprint:
+one Docker web service (FastAPI API and React frontend on a single URL) plus a free PostgreSQL database.
+
+1. Click **Deploy to Render** above (or Render dashboard → **New → Blueprint** → choose this repository).
+2. When asked for `ANTHROPIC_API_KEY`, leave it **blank** for a public demo. The app then uses its built-in
+   template generator, so every feature works and no API credits can be spent by visitors.
+3. Click **Apply**. The first build takes a few minutes; the app is then live at `https://ai-proposal-writer-xxxx.onrender.com`.
+
+Free-plan notes: the service sleeps after 15 minutes without traffic (the next visit takes about a minute to wake it),
+and Render's free PostgreSQL expires after 30 days. For a database that doesn't expire, create a free one at
+[neon.tech](https://neon.tech) and paste its connection string into the service's `DATABASE_URL` setting.
+
+Run the same container locally:
+
+```bash
+docker build -t ai-proposal-writer .
+docker run -p 8000:8000 -e DATABASE_URL=postgresql://user:pass@host:5432/db -e SECRET_KEY=$(openssl rand -hex 32) ai-proposal-writer
+```
 
 ---
 

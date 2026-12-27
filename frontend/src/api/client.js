@@ -1,4 +1,7 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+// Dev: the API runs separately on :8000. Production build with no VITE_API_BASE_URL set:
+// the API is served from the same origin as the page (the Docker image does this).
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://localhost:8000" : "");
 
 function getToken() {
   return localStorage.getItem("apw_token");
