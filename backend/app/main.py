@@ -79,7 +79,8 @@ async def serve_frontend(request: Request, call_next):
             headers = {"Cache-Control": "public, max-age=31536000, immutable"} if relative.startswith("assets/") else None
             return FileResponse(candidate, headers=headers)
 
-    if "text/html" in request.headers.get("accept", ""):
+    # "/" has no API route, so always serve the app there (link checkers and previews often send Accept: */*).
+    if request.url.path == "/" or "text/html" in request.headers.get("accept", ""):
         return FileResponse(dist / "index.html", headers={"Cache-Control": "no-cache"})
 
     return await call_next(request)

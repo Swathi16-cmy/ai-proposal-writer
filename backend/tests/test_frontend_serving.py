@@ -24,6 +24,10 @@ def test_page_loads_get_index_html(client, dist):
         assert "id=root" in r.text, path
 
 
+def test_root_serves_app_for_any_accept_header(client, dist):
+    assert "id=root" in client.get("/").text
+
+
 def test_static_files_are_served(client, dist):
     r = client.get("/assets/app.js")
     assert r.status_code == 200 and "console.log" in r.text
