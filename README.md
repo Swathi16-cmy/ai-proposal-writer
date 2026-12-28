@@ -1,5 +1,7 @@
 # AI Proposal Writer
 
+**[Live demo](https://ai-proposal-writer-wocl.onrender.com)** · [Portfolio](https://balaswathi-portfolio.vercel.app)
+
 [![CI](https://github.com/Swathi16-cmy/ai-proposal-writer/actions/workflows/ci.yml/badge.svg)](https://github.com/Swathi16-cmy/ai-proposal-writer/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
@@ -25,6 +27,8 @@ Built for freelancers, agencies and sales teams who need to respond to leads qui
 No Docker required to develop: it runs directly with Python and Node.js. A `Dockerfile` is included for deployment.
 
 ## Live demo
+
+**Try it: https://ai-proposal-writer-wocl.onrender.com** (register any email to start; the free server may take up to a minute to wake up)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Swathi16-cmy/ai-proposal-writer)
 
