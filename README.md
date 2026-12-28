@@ -33,16 +33,17 @@ No Docker required to develop: it runs directly with Python and Node.js. A `Dock
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Swathi16-cmy/ai-proposal-writer)
 
 The app deploys to [Render](https://render.com) for free with the included `render.yaml` Blueprint:
-one Docker web service (FastAPI API and React frontend on a single URL) plus a free PostgreSQL database.
+one Docker web service (FastAPI API and React frontend on a single URL) using a free
+[Neon](https://neon.tech) PostgreSQL database, which doesn't expire.
 
-1. Click **Deploy to Render** above (or Render dashboard → **New → Blueprint** → choose this repository).
-2. When asked for `ANTHROPIC_API_KEY`, leave it **blank** for a public demo. The app then uses its built-in
-   template generator, so every feature works and no API credits can be spent by visitors.
-3. Click **Apply**. The first build takes a few minutes; the app is then live at `https://ai-proposal-writer-xxxx.onrender.com`.
+1. Create a free database at [neon.tech](https://neon.tech) and copy its connection string
+   (`postgresql://...neon.tech/neondb?sslmode=require`).
+2. Click **Deploy to Render** above (or Render dashboard → **New → Blueprint** → choose this repository).
+3. Paste the Neon connection string as `DATABASE_URL`. Leave `ANTHROPIC_API_KEY` **blank** for a public demo:
+   the app then uses its built-in template generator, so every feature works and visitors can't spend API credits.
+4. Click **Apply**. The first build takes a few minutes. Tables are created automatically on first start.
 
-Free-plan notes: the service sleeps after 15 minutes without traffic (the next visit takes about a minute to wake it),
-and Render's free PostgreSQL expires after 30 days. For a database that doesn't expire, create a free one at
-[neon.tech](https://neon.tech) and paste its connection string into the service's `DATABASE_URL` setting.
+Free-plan note: the Render service sleeps after 15 minutes without traffic, so the next visit takes up to a minute to wake it.
 
 Run the same container locally:
 
